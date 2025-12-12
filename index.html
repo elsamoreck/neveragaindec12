@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The System to Become Unforgettable</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #121212;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(227, 28, 37, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(227, 28, 37, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-eyebrow .line {
+            width: 40px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .hero-eyebrow span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--red);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(48px, 11vw, 115px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 500px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: pulse 2.5s infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-cue .icon::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-right: 2px solid var(--red);
+            border-bottom: 2px solid var(--red);
+            transform: rotate(45deg) translateY(-3px);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 20px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 82px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 14px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Pillar Sections */
+        .pillar {
+            padding: 95px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .pillar-header {
+            margin-bottom: 30px;
+        }
+
+        .pillar-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .pillar-tag .num {
+            background: var(--red);
+            color: var(--white);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pillar-tag .label {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--gray);
+        }
+
+        .pillar h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 44px;
+            letter-spacing: 1px;
+            line-height: 0.98;
+        }
+
+        .pillar p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .pillar strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .pillar em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Implementation Box */
+        .implement-box {
+            background: var(--off-black);
+            margin-top: 34px;
+            overflow: hidden;
+        }
+
+        .implement-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--white);
+            padding: 18px 28px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .implement-box h3::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .implement-list {
+            padding: 24px 28px;
+        }
+
+        .implement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .implement-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .implement-item .bullet {
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            flex-shrink: 0;
+            margin-top: 8px;
+        }
+
+        .implement-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        /* Impact Box */
+        .impact-box {
+            background: rgba(227, 28, 37, 0.07);
+            border-left: 3px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .impact-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 10px;
+        }
+
+        .impact-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+            font-style: italic;
+        }
+
+        /* Divider */
+        .divider {
+            padding: 75px 0;
+            text-align: center;
+        }
+
+        .divider p {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 3px;
+            color: var(--white);
+        }
+
+        .divider .accent {
+            color: var(--red);
+        }
+
+        .divider-lines {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .divider-lines span {
+            width: 80px;
+            height: 1px;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .divider-lines .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--red);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 80px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 23px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .divider p {
+                font-size: 24px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-eyebrow">
+            <span class="line"></span>
+            <span>THE SYSTEM</span>
+            <span class="line"></span>
+        </div>
+        <h1>BECOME<br><span class="accent">UNFORGETTABLE</span></h1>
+        <p class="hero-sub">Most men are invisible. They blend in, get forgotten, leave no mark. Here's the four-part system to become the man she can't stop thinking about.</p>
+        <div class="scroll-cue">
+            <span class="text">BEGIN</span>
+            <div class="icon"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>She's met hundreds of men. Most of them blur together—same conversations, same energy, same forgettable experience. By the next morning, she couldn't pick them out of a lineup if her life depended on it.</p>
+            <p>Then there are the ones she remembers. The ones who left an imprint. The ones she thinks about weeks later, wondering what they're doing, wishing they'd reach out.</p>
+            <p>The difference isn't luck or looks. It's a system. Here's how it works.</p>
+        </section>
+
+        <section class="pillar">
+            <div class="pillar-header">
+                <div class="pillar-tag">
+                    <span class="num">01</span>
+                    <span class="label">PILLAR ONE</span>
+                </div>
+                <h2>CREATE EMOTIONAL PEAKS</h2>
+            </div>
+            <p>Flat experiences get forgotten. <strong>The brain only encodes memories around emotional intensity.</strong> If your interaction was pleasant but even—nice conversation, polite smiles, comfortable exchange—it will vanish from her memory within days.</p>
+            <p>Unforgettable men create peaks. Moments of genuine laughter. Moments of unexpected depth. Moments of tension that make her heart beat faster. <em>The highs are what she'll remember—not the average.</em></p>
+            <p>This doesn't mean being dramatic or chaotic. It means engineering moments of intensity within the interaction. A surprising observation that makes her think. A bold statement that catches her off guard. A shared experience that feels like an adventure.</p>
+            <div class="implement-box">
+                <h3>HOW TO IMPLEMENT</h3>
+                <div class="implement-list">
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Take her somewhere unexpected instead of the standard coffee/drinks routine</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Make her laugh hard at least once—real laughter, not polite giggles</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Share something unexpectedly vulnerable that catches her off guard</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Create a moment of physical/sexual tension and let it breathe</p>
+                    </div>
+                </div>
+            </div>
+            <div class="impact-box">
+                <h3>THE RESULT</h3>
+                <p>"That night was so different. One moment we were cracking up, the next he said something that made me see him completely differently. I keep replaying it."</p>
+            </div>
+        </section>
+
+        <section class="pillar">
+            <div class="pillar-header">
+                <div class="pillar-tag">
+                    <span class="num">02</span>
+                    <span class="label">PILLAR TWO</span>
+                </div>
+                <h2>LEAVE SOMETHING UNFINISHED</h2>
+            </div>
+            <p>Completed experiences close in the mind. Unfinished ones stay open—<strong>looping, replaying, demanding resolution.</strong> This is the Zeigarnik Effect: our brains are wired to obsess over incomplete tasks.</p>
+            <p>Most men try to "close the deal" every time. They push for resolution, certainty, a defined outcome. They don't realize that <em>leaving things unfinished is what creates obsession.</em></p>
+            <p>End the date while it's still good—not after it fades. Leave a conversation thread dangling for next time. Create anticipation for something that hasn't happened yet. The gap between wanting and having is where she'll think about you most.</p>
+            <div class="implement-box">
+                <h3>HOW TO IMPLEMENT</h3>
+                <div class="implement-list">
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>End the interaction at its peak—leave while she's still enjoying it</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Start a story or topic and say "I'll tell you the rest next time"</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Build toward a kiss but pull back before it happens—once</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Reference future plans as if they're already happening</p>
+                    </div>
+                </div>
+            </div>
+            <div class="impact-box">
+                <h3>THE RESULT</h3>
+                <p>"He left and I immediately wanted to see him again. I kept thinking about what he was going to tell me, what we were going to do next. I couldn't let it go."</p>
+            </div>
+        </section>
+
+        <div class="divider">
+            <p>FORGETTABLE MEN <span class="accent">FILL</span> HER TIME.<br>UNFORGETTABLE MEN <span class="accent">OCCUPY</span> HER MIND.</p>
+            <div class="divider-lines">
+                <span></span>
+                <div class="dot"></div>
+                <span></span>
+            </div>
+        </div>
+
+        <section class="pillar">
+            <div class="pillar-header">
+                <div class="pillar-tag">
+                    <span class="num">03</span>
+                    <span class="label">PILLAR THREE</span>
+                </div>
+                <h2>MAKE HER FEEL DEEPLY SEEN</h2>
+            </div>
+            <p>Most conversations stay on the surface. Facts exchanged, pleasantries traded, nothing real underneath. She's had a thousand of these. <strong>They all blur together because none of them touched anything real.</strong></p>
+            <p>Unforgettable men go deeper. They notice things others miss. They ask questions that make her think. They reflect back parts of her that she didn't expect anyone to see. <em>This creates a bond that surface conversation never can.</em></p>
+            <p>Being seen is one of the deepest human needs. When you give someone that experience—when you make them feel genuinely understood, not just heard—you create a connection that's almost impossible to forget.</p>
+            <div class="implement-box">
+                <h3>HOW TO IMPLEMENT</h3>
+                <div class="implement-list">
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Notice something specific about her that most people miss—and mention it</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Ask "why" questions that go beneath the surface facts</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Reflect back what you sense she's feeling, not just what she's saying</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Remember small details she mentioned and bring them up later</p>
+                    </div>
+                </div>
+            </div>
+            <div class="impact-box">
+                <h3>THE RESULT</h3>
+                <p>"He noticed something about me that I don't think I'd ever said out loud. How did he see that? I felt like he actually got me—not the version I show everyone, but the real me."</p>
+            </div>
+        </section>
+
+        <section class="pillar">
+            <div class="pillar-header">
+                <div class="pillar-tag">
+                    <span class="num">04</span>
+                    <span class="label">PILLAR FOUR</span>
+                </div>
+                <h2>BE IMPOSSIBLE TO CATEGORIZE</h2>
+            </div>
+            <p>The brain forgets what it can easily label. "Nice guy." "Player." "Nerd." Once she's categorized you, <strong>you become predictable—and predictability is the enemy of memorable.</strong></p>
+            <p>Unforgettable men defy easy categorization. They contain contradictions. They surprise her. They're confident but vulnerable. Playful but deep. Ambitious but present. <em>The complexity keeps her mind engaged, trying to figure you out.</em></p>
+            <p>This isn't about being random or inconsistent. It's about being genuinely multi-dimensional—showing her different facets of who you are instead of performing one narrow identity.</p>
+            <div class="implement-box">
+                <h3>HOW TO IMPLEMENT</h3>
+                <div class="implement-list">
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Reveal something unexpected that doesn't fit her initial impression of you</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Be playful one moment, unexpectedly serious the next</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Have interests and passions that seem contradictory</p>
+                    </div>
+                    <div class="implement-item">
+                        <div class="bullet"></div>
+                        <p>Don't always respond the same way—keep her guessing</p>
+                    </div>
+                </div>
+            </div>
+            <div class="impact-box">
+                <h3>THE RESULT</h3>
+                <p>"Every time I think I have him figured out, he shows me something new. He's not like anyone I've met before. I can't stop trying to understand him."</p>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Being unforgettable isn't about being louder, more attractive, or more successful. It's about creating a specific experience: emotional intensity, open loops, deep connection, and genuine complexity. Master these four pillars and you'll never be just another face in her memory again.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
